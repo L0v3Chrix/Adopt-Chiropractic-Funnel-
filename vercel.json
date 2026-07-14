@@ -1,0 +1,46 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/tc"
+    },
+    {
+      "source": "/api/admin/leads/:lead_id/call-attempt",
+      "destination": "/api/admin/call-attempt?lead_id=:lead_id"
+    },
+    {
+      "source": "/api/admin/leads/:lead_id/status",
+      "destination": "/api/admin/status?lead_id=:lead_id"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/thankyou",
+      "destination": "/thank-you",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/unbooked-alerts",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/daily-report",
+      "schedule": "30 * * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

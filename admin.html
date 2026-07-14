@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lead Desk | Adopt Chiropractic</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <section class="admin-rail">
+        <div>
+          <p class="admin-kicker">Adopt Chiropractic</p>
+          <h1>Lead Desk</h1>
+          <p class="admin-copy">Work unbooked voucher leads, log calls, and book directly into the new patient calendar.</p>
+        </div>
+
+        <form class="admin-login" data-admin-login>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="etxchiro@gmail.com" autocomplete="email" required>
+          </label>
+          <button type="submit">Send login link</button>
+          <p data-login-message></p>
+        </form>
+
+        <button class="admin-logout" type="button" data-logout hidden>Sign out</button>
+      </section>
+
+      <section class="admin-workspace" data-admin-app hidden>
+        <header class="admin-toolbar">
+          <div>
+            <p class="admin-kicker">Queue</p>
+            <h2>Lead follow-up</h2>
+          </div>
+          <select data-status-filter aria-label="Filter lead status">
+            <option value="all">All statuses</option>
+            <option value="unbooked">Unbooked</option>
+            <option value="needs_follow_up">Needs follow-up</option>
+            <option value="booked">Booked</option>
+            <option value="not_interested">Not interested</option>
+            <option value="bad_contact">Bad contact</option>
+            <option value="unresponsive">Unresponsive</option>
+          </select>
+        </header>
+
+        <div class="admin-grid">
+          <aside class="lead-list" data-lead-list></aside>
+
+          <section class="lead-detail" data-lead-detail data-lead-work-panel>
+            <div class="empty-state">Select a lead to see details and booking tools.</div>
+          </section>
+
+          <section class="sked-desk">
+            <header>
+              <div>
+                <p class="admin-kicker">Calendar</p>
+                <h2>Book selected lead</h2>
+              </div>
+              <div class="sked-actions">
+                <p data-booking-message></p>
+                <a class="calendar-open-link admin-calendar-link" data-sked-admin-open href="#" target="_blank" rel="noopener">Open calendar full screen</a>
+              </div>
+            </header>
+            <div class="sked-admin-frame">
+              <iframe
+                title="SKED booking portal"
+                data-sked-admin-portal
+                sandbox="allow-top-navigation allow-scripts allow-forms allow-same-origin allow-popups">
+              </iframe>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/admin.js"></script>
+  </body>
+</html>
